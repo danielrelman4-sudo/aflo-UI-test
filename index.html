@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Management Playground</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">amberflo</div>
+        <nav class="nav">
+          <div class="nav-section">
+            <p class="nav-title">Insights</p>
+            <a class="nav-item" href="#">AI Spend</a>
+            <a class="nav-item" href="#">AI Observability</a>
+            <a class="nav-item" href="#">Saved Views</a>
+          </div>
+          <div class="nav-section">
+            <p class="nav-title">Optimize</p>
+            <a class="nav-item" href="#">Budgets</a>
+            <a class="nav-item" href="#">Cost Guards</a>
+          </div>
+          <div class="nav-section">
+            <p class="nav-title">Manage</p>
+            <a class="nav-item" href="#">Chargebacks</a>
+          </div>
+          <div class="nav-section">
+            <p class="nav-title">Configure</p>
+            <a class="nav-item" href="#">Models</a>
+            <a class="nav-item" href="#">Keys</a>
+            <a class="nav-item" href="#">Guardrails</a>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="ghost-button">Settings</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="page-header">
+          <h1>Model Management</h1>
+          <div class="tab-row">
+            <button class="tab">LLM Credentials</button>
+            <button class="tab">Models</button>
+            <button class="tab active">Playground</button>
+          </div>
+        </header>
+
+        <section class="panel filters">
+          <div class="filter-group">
+            <label for="team">Select Team</label>
+            <select id="team">
+              <option>Team Alpha</option>
+              <option>Team Velocity</option>
+              <option>Team Prism</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="model">Select Model</label>
+            <select id="model">
+              <option>GPT-4 Turbo</option>
+              <option>GPT-4o</option>
+              <option>Claude 3.5 Sonnet</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="key">Add Key</label>
+            <input id="key" type="text" value="aszlk1234dlkas" />
+          </div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-title">Chat with your model</div>
+          <div id="chat-window" class="chat-window">
+            <div class="bubble assistant">
+              OpenAI's latest reasoning model GPT-4o is best-suited for complex multi-step tasks.
+            </div>
+            <div class="bubble user">
+              Which OpenAI model is best for reasoning?
+            </div>
+          </div>
+          <form id="chat-form" class="chat-input">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask a question to test your model"
+              value="Good call, thanks"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="Send">
+              <span>➜</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel request-panel">
+          <div class="panel-title">Request Details</div>
+          <ul class="request-details">
+            <li>
+              <span class="dot success"></span>
+              <span>Status: <strong id="status">Success</strong></span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span>Model used: <strong id="model-used">GPT-4 Turbo</strong></span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span>Tokens processed: <strong id="tokens">106 input / 42 output</strong></span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span>Latency: <strong id="latency">1.2 seconds</strong></span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span>Cost: <strong id="cost">$0.012</strong></span>
+            </li>
+          </ul>
+        </section>
+
+        <div class="footer-actions">
+          <button class="primary">Back to Models</button>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
